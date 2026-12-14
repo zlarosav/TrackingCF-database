@@ -194,6 +194,9 @@ CREATE TABLE IF NOT EXISTS account_profiles (
     career VARCHAR(200),
     admission_year SMALLINT,
     graduation_year SMALLINT,
+    show_personal BOOLEAN NOT NULL DEFAULT TRUE,
+    show_academic BOOLEAN NOT NULL DEFAULT TRUE,
+    show_handles BOOLEAN NOT NULL DEFAULT TRUE,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
