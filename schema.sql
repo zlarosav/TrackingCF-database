@@ -233,7 +233,8 @@ CREATE TABLE IF NOT EXISTS verification_challenges (
     account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
     platform VARCHAR(50) NOT NULL,
     handle VARCHAR(100) NOT NULL,
-    problem_id INTEGER NOT NULL REFERENCES verification_problems(id) ON DELETE RESTRICT,
+    problem_id INTEGER REFERENCES verification_problems(id) ON DELETE RESTRICT,
+    verification_token VARCHAR(32),
     status VARCHAR(20) NOT NULL DEFAULT 'pending'
         CHECK (status IN ('pending', 'verified', 'expired', 'cancelled')),
     started_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
