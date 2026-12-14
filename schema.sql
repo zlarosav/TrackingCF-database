@@ -170,12 +170,13 @@ CREATE TABLE IF NOT EXISTS accounts (
     username VARCHAR(50) NOT NULL,
     email VARCHAR(255) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
+    is_admin BOOLEAN NOT NULL DEFAULT FALSE,
     tracked_user_id INTEGER UNIQUE REFERENCES users(id) ON DELETE SET NULL,
     tracking_status VARCHAR(30) NOT NULL DEFAULT 'none'
         CHECK (tracking_status IN ('none', 'pending_approval', 'approved', 'rejected')),
     tracking_requested_at TIMESTAMPTZ,
     tracking_approved_at TIMESTAMPTZ,
-    tracking_approved_by INTEGER REFERENCES admins(id) ON DELETE SET NULL,
+    tracking_approved_by INTEGER REFERENCES accounts(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
