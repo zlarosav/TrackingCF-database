@@ -197,6 +197,8 @@ CREATE TABLE IF NOT EXISTS account_profiles (
     show_personal BOOLEAN NOT NULL DEFAULT TRUE,
     show_academic BOOLEAN NOT NULL DEFAULT TRUE,
     show_handles BOOLEAN NOT NULL DEFAULT TRUE,
+    show_socials BOOLEAN NOT NULL DEFAULT TRUE,
+    social_links JSONB NOT NULL DEFAULT '{}'::jsonb,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
